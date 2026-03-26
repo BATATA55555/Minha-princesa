@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esther ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* ANIMAÇÃO ENTRADA */
+.conteudo-site {
+    opacity: 0;
+    transition: 1.5s;
+}
+
+.conteudo-site.mostrar {
+    opacity: 1;
+}
+
+/* BLOQUEIO */
+#bloqueio {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 9999;
+}
+
+/* CONTADOR */
+#contador {
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+/* FOTOS */
+.fotos {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px;
+}
+
+.fotos img {
+    width: 45%;
+    max-width: 180px;
+    border-radius: 15px;
+}
+
+/* CARTAS */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.carta {
+    width: 90%;
+    max-width: 500px;
+    margin: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+}
+
+.texto {
+    display: none;
+    margin-top: 10px;
+}
+
+.carta.aberta .texto {
+    display: block;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: subir 3s linear forwards;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-300px); opacity: 0; }
+}
+
+/* MENSAGEM FINAL */
+#final {
+    display: none;
+    margin: 30px;
+    font-size: 18px;
+    animation: aparecer 2s;
+}
+
+@keyframes aparecer {
+    from {opacity:0;}
+    to {opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA DE SENHA -->
+<div id="bloqueio">
+    <h2>🔒 Área secreta</h2>
+    <p>Digite a senha 💌</p>
+    <input type="password" id="senhaInput">
+    <button onclick="verificarSenha()">Entrar</button>
+    <p id="erro"></p>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="conteudo-site" id="site">
+
+<h1>❤️ Esther ❤️</h1>
+<div id="contador"></div>
+
+<!-- TOPO -->
+<div class="fotos">
+    <img src="foto.jpg">
+    <img src="foto.jpg">
+</div>
+
+<div class="container">
+
+<div class="carta" onclick="abrirCarta(this)">
+💌 Carta 1
+<div class="texto">Mesmo com a distância, você continua sendo meu pensamento todos os dias.</div>
+</div>
+
+<div class="carta" onclick="abrirCarta(this)">
+💌 Carta 2
+<div class="texto">A saudade só mostra o quanto você é importante pra mim.</div>
+</div>
+
+<div class="carta" onclick="abrirCarta(this)">
+💌 Carta 3
+<div class="texto">Eu imagino o dia em que vou te ver… e sei que vai valer tudo.</div>
+</div>
+
+<div class="carta" onclick="abrirCarta(this)">
+💌 Carta 4
+<div class="texto">Entre bilhões de pessoas, foi você.</div>
+</div>
+
+<div class="carta" onclick="abrirCarta(this)">
+💌 Carta 5
+<div class="texto">Mesmo longe… ainda é você.</div>
+</div>
+
+</div>
+
+<!-- FINAL -->
+<div class="fotos">
+    <img src="foto.jpg">
+    <img src="foto.jpg">
+</div>
+
+<!-- MENSAGEM FINAL -->
+<div id="final">
+💖 Se você chegou até aqui… é porque você é muito importante pra mim. 💖
+</div>
+
+</div>
+
+<script>
+// SENHA
+function verificarSenha() {
+    const senha = document.getElementById("senhaInput").value;
+
+    if (senha === "esther123") {
+        document.getElementById("bloqueio").style.opacity = "0";
+        setTimeout(() => {
+            document.getElementById("bloqueio").style.display = "none";
+            document.getElementById("site").classList.add("mostrar");
+        }, 800);
+    } else {
+        document.getElementById("erro").innerText = "Senha incorreta 💔";
+    }
+}
+
+// CONTADOR
+const inicio = new Date("2026-02-19 14:30:00");
+
+function atualizarContador() {
+    const agora = new Date();
+    const diff = agora - inicio;
+
+    const dias = Math.floor(diff / (1000*60*60*24));
+    const horas = Math.floor((diff/(1000*60*60))%24);
+    const minutos = Math.floor((diff/(1000*60))%60);
+
+    document.getElementById("contador").innerHTML =
+    `⏳ ${dias} dias, ${horas}h ${minutos}min com você ❤️`;
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+// CARTAS
+let abertas = 0;
+
+function abrirCarta(carta) {
+    if (!carta.classList.contains("aberta")) {
+        carta.classList.add("aberta");
+        abertas++;
+        soltarCoracoes(carta);
+
+        if (abertas === 5) {
+            document.getElementById("final").style.display = "block";
+        }
+    }
+}
+
+// CORAÇÕES
+function soltarCoracoes(el) {
+    for (let i=0;i<20;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+
+        const rect = el.getBoundingClientRect();
+        heart.style.left = rect.left + Math.random()*rect.width + "px";
+        heart.style.top = rect.top + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),3000);
+    }
+}
+</script>
+
+</body>
+</html>
